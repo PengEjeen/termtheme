@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>움직이는 배경 미리보기</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070b18; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #term {
+    position: fixed; left: 32px; top: 28px; margin: 0; max-width: calc(100% - 64px); overflow: hidden;
+    color: #e6e9f2; font: 15px/1.5 "Cascadia Mono", "D2Coding", "NanumGothicCoding", ui-monospace, monospace;
+  }
+  .g { color: #8fd694; } .b { color: #82aaff; } .c { color: #7fdbe6; } .y { color: #e8d38a; }
+  .r { color: #ff8f8f; } .m { color: #d3a4f0; } .dim { color: #9aa3b8; }
+  #cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: #e6e9f2; }
+  #panel {
+    position: fixed; right: 16px; bottom: 16px; padding: 8px 12px; border-radius: 10px;
+    background: rgba(10, 14, 28, .78); border: 1px solid rgba(160, 180, 230, .18);
+    color: #c9d0e4; font: 12px/1.4 system-ui, "NanumGothic", sans-serif;
+  }
+  #panel summary { cursor: pointer; }
+  #panel label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  #panel input[type=range] { width: 130px; accent-color: #82aaff; }
+  #panel button { margin: 8px 4px 0 0; font: inherit; color: inherit; background: #1b2340; border: 1px solid #39456e; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  #error { position: fixed; inset: auto 24px 24px 24px; padding: 14px 18px; border-radius: 10px; background: #3a1622; color: #ffd9de; font: 14px/1.5 system-ui, "NanumGothic", sans-serif; white-space: pre-wrap; }
+  body.light { background: #f4eee0; }
+  body.light #term { color: #26231d; }
+  body.light #term span { color: #4a5568; }
+  body.light #term #cursor { background: #26231d; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<pre id="term"><span class="g">user@desktop</span>:<span class="b">~/project</span>$ ls -la
+total 48
+drwxr-xr-x  7 user user  4096 12월 30 10:59 <span class="b">.</span>
+drwxr-xr-x 26 user user  4096 12월 30 10:34 <span class="b">..</span>
+-rw-r--r--  1 user user  1366 12월 30 10:59 README.md
+-rwxr-xr-x  1 user user  2210 12월 30 11:02 <span class="g">run.sh</span>
+drwxr-xr-x  3 user user  4096 12월 30 12:56 <span class="b">termtheme</span>
+drwxr-xr-x  3 user user  4096 12월 30 10:59 <span class="b">tests</span>
+lrwxrwxrwx  1 user user    11 12월 30 10:59 <span class="c">latest</span> -> web/preview
+-rw-r--r--  1 user user 90211 12월 30 11:04 <span class="m">contact_sheet.png</span>
+-rw-r--r--  1 user user 18044 12월 30 11:04 <span class="r">backup.tar.gz</span>
+
+<span class="g">user@desktop</span>:<span class="b">~/project</span>$ git status
+<span class="r">fatal:</span> not a git repository (or any of the parent directories): .git
+
+<span class="g">user@desktop</span>:<span class="b">~/project</span>$ cat 메모.txt
+밤하늘 배경 위에서도 글자가 또렷하게 읽혀야 합니다.
+별은 잔잔하게 반짝이고, 별똥별은 가끔 하나씩 지나갑니다.
+<span class="y">경고:</span> 설정 파일은 미리보기에서 건드리지 않습니다.
+<span class="dim"># 다람쥐 헌 쳇바퀴에 타고파 0123456789 {}[]()&lt;&gt; =!= -></span>
+
+<span class="g">user@desktop</span>:<span class="b">~/project</span>$ <span id="cursor"></span></pre>
+
+<details id="panel" open>
+  <summary>설정</summary>
+  <label>속도 <input id="speed" type="range" min="0" max="4" step="0.1" value="1"></label>
+  <label>밝기 <input id="brightness" type="range" min="0.4" max="1.6" step="0.05" value="1"></label>
+  <label>별 개수 <input id="stars" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label>별똥별 빈도 <input id="meteor" type="range" min="0" max="4" step="0.25" value="1"></label>
+  <label>은하수 세기 <input id="milky" type="range" min="0" max="2" step="0.05" value="1"></label>
+  <label>글자 뒤 어둡게 <input id="dim" type="checkbox" checked></label>
+  <button id="textButton" type="button">글자 숨기기</button>
+  <button id="pauseButton" type="button">멈춤</button>
+</details>
+<div id="error" role="alert" hidden></div>
+<script src="night_sky.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+:root {
+  --bg: #14141c;
+  --fg: #e8e8f0;
+  --accent: #7aa2f7;
+  --line: color-mix(in srgb, var(--fg) 18%, transparent);
+  --soft: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, "Malgun Gothic", "NanumGothic", sans-serif;
+  transition: background-color .3s, color .3s;
+}
+body[aria-busy="true"] { cursor: progress; }
+body[aria-busy="true"] button, body[aria-busy="true"] .slider, body[aria-busy="true"] .toggle { pointer-events: none; opacity: .6; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0; font-size: 28px; }
+h2 { margin: 16px 0 8px; font-size: 16px; }
+.hint { margin: 4px 0 16px; opacity: .75; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; }
+button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+}
+#prompt:focus-within { border-color: var(--accent); }
+#pick { flex: none; width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; }
+#text { flex: 1; min-width: 0; background: transparent; border: 0; padding: 8px; font-size: 17px; }
+
+#status, #error { margin: 8px 4px; min-height: 1.5em; }
+#error:empty { min-height: 0; margin: 0; }
+#error { padding: 8px 12px; border: 1px solid #d9534f; border-radius: 10px; }
+#error:empty { padding: 0; border: 0; }
+body[aria-busy="true"] #status::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.actions button { padding: 8px 16px; }
+#motion { margin-bottom: 16px; }
+#motion .actions { margin-bottom: 0; }
+
+#themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#themes li { position: relative; }
+.card { display: block; width: 100%; padding: 6px; border-radius: 18px; border-width: 2px; text-align: left; }
+.card[aria-pressed="true"], .kind[aria-pressed="true"], #effects button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.shot { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sample {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  font: 12px/1.4 "Cascadia Mono", Consolas, monospace;
+  white-space: pre;
+}
+.block { width: 44px; height: 10px; margin-top: auto; border-radius: 3px; }
+.name { display: block; padding: 6px 4px 0; }
+.delete {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 18px;
+  line-height: 1;
+}
+
+#options { margin-top: 24px; padding: 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 18px; }
+.toggle { display: flex; gap: 8px; align-items: center; }
+#kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.kind { padding: 4px; }
+.kind img, .blank { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; }
+.blank { background: var(--bg); border: 1px dashed var(--line); }
+.slider { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.slider input { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.toggle input { accent-color: var(--accent); width: 18px; height: 18px; }
+
+@media (max-width: 480px) {
+  #themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sample { font-size: 9px; padding: 6px 8px; }
+  #kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

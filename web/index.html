@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>화면 테마</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>화면 테마</h1>
+  <p class="hint">원하는 분위기를 적고 Enter. 그림은 붙여넣거나, 끌어다 놓거나, +로 고르면 바로 적용됩니다.</p>
+
+  <form id="prompt">
+    <button type="button" id="pick" aria-label="그림 고르기">+</button>
+    <input id="text" maxlength="500" placeholder="예: 비 오는 밤의 한옥" aria-label="원하는 분위기" autocomplete="off">
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  </form>
+
+  <p id="status" role="status"></p>
+  <p id="error" role="alert"></p>
+
+  <div class="actions">
+    <button type="button" id="undo">이전 테마로</button>
+    <button type="button" id="reset">처음 상태로</button>
+  </div>
+
+  <section id="motion" aria-labelledby="motionTitle" hidden>
+    <h2 id="motionTitle">움직이는 배경</h2>
+    <div id="effects" class="actions" role="group" aria-labelledby="motionTitle"></div>
+    <label class="slider">움직임 속도 <input type="range" id="speed" min="0.25" max="2" step="0.25"></label>
+  </section>
+
+  <ul id="themes"></ul>
+
+  <section id="options" aria-label="선택한 테마 꾸미기" hidden>
+    <label class="toggle"><input type="checkbox" id="useImage"> 이미지를 바탕에 깔기</label>
+    <h2 id="kindsTitle">문양</h2>
+    <div id="kinds" role="group" aria-labelledby="kindsTitle"></div>
+    <label class="slider">문양 세기 <input type="range" id="strength" min="0" max="1" step="0.05"></label>
+    <label class="slider">문양 크기 <input type="range" id="scale" min="0.5" max="2" step="0.1"></label>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
